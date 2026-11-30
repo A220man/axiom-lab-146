@@ -41,12 +41,15 @@ function App() {
 
       <SessionProvider>
         <div className="session-controls">
-          {/* Send: flushes pending comments, keeps session live */}
+          {/* Send: delivers pending comments, keeps session live */}
           <button
             className="session-btn session-send"
             onClick={() => {
-              // Flush pending comments (deliver them)
-              clearPending()
+              // Deliver pending comments by marking them as delivered
+              const { setCommentStatus, pendingComments } = useSession()
+              pendingComments.forEach(c =>
+                setCommentStatus(c.id, 'delivered')
+              )
               // Session stays live
             }}
             aria-label="Send pending comments and keep session live"
