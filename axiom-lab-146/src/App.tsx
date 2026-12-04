@@ -43,7 +43,7 @@ function App() {
         <div className="session-controls">
           {/* Send: delivers pending comments, keeps session live */}
           <button
-            className="session-btn session-send"
+            className="session-btn session-send" data-testid="send-btn"
             onClick={() => {
               // Deliver pending comments by marking them as delivered
               const { setCommentStatus, pendingComments } = useSession()
@@ -59,7 +59,7 @@ function App() {
 
           {/* Accept: final user approval, ends session, may carry pending comments */}
           <button
-            className="session-btn session-accept"
+            className="session-btn session-accept" data-testid="accept-btn"
             onClick={() => {
               setAcceptCarriedPending(true)
               // End the session
@@ -71,7 +71,7 @@ function App() {
 
           {/* End: ends session without approval, agent notified */}
           <button
-            className="session-btn session-end"
+            className="session-btn session-end" data-testid="end-btn"
             onClick={() => {
               // End session without approval
             }}
