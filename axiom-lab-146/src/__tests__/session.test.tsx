@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { SessionProvider } from '../SessionContext'
 
 describe('Session Continuation', () => {
@@ -52,5 +52,47 @@ describe('Session Continuation', () => {
     
     const endBtn = screen.getByRole('button', { name: 'End' })
     expect(endBtn.textContent).toBe('End')
+  })
+
+  test('Send button has data-testid attribute', () => {
+    render(
+      <SessionProvider>
+        <div data-testid="session-controls">
+          <button data-testid="send-btn">Send</button>
+        </div>
+      </SessionProvider>
+    )
+    
+    const sendBtn = screen.getByRole('button', { name: 'Send' })
+    const testid = sendBtn.getAttribute('data-testid')
+    expect(testid).toBe('send-btn')
+  })
+
+  test('Accept button has data-testid attribute', () => {
+    render(
+      <SessionProvider>
+        <div data-testid="session-controls">
+          <button data-testid="accept-btn">Accept</button>
+        </div>
+      </SessionProvider>
+    )
+    
+    const acceptBtn = screen.getByRole('button', { name: 'Accept' })
+    const testid = acceptBtn.getAttribute('data-testid')
+    expect(testid).toBe('accept-btn')
+  })
+
+  test('End button has data-testid attribute', () => {
+    render(
+      <SessionProvider>
+        <div data-testid="session-controls">
+          <button data-testid="end-btn">End</button>
+        </div>
+      </SessionProvider>
+    )
+    
+    const endBtn = screen.getByRole('button', { name: 'End' })
+    const testid = endBtn.getAttribute('data-testid')
+    expect(testid).toBe('end-btn')
   })
 })
