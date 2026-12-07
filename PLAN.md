@@ -15,7 +15,7 @@ Status: done
 Acceptance:
 - Run checks, fix failures, and implement the next planned feature
 
-Implementation: `src/__tests__/session.test.tsx fixed - replaced toBeInTheDocument with screen.getByRole and container.contains`
+Implementation: `src/__tests__/session.test.tsx - replaced container.querySelector pattern with screen.getByTestId for session-root element lookup`
 
 Tests: `src/__tests__/session.test.tsx`
 

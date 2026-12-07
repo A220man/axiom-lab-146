@@ -11,7 +11,9 @@ describe('Session Continuation', () => {
       </SessionProvider>
     )
     
-    const element = container.querySelector('[data-testid="session-root"]')
+    // Use screen.getByTestId to find the element by data-testid
+    const element = screen.getByTestId('session-root')
+    // Verify the element is in the container
     expect(container.contains(element)).toBe(true)
   })
 
