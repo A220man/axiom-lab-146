@@ -73,6 +73,7 @@ function App() {
           <button
             className="session-btn session-end" data-testid="end-btn"
             onClick={() => {
+              setAcceptCarriedPending(false)
               // End session without approval
             }}
             aria-label="End session without approval"
