@@ -5,13 +5,11 @@ describe('Session Continuation', () => {
   test('session context provides default state when rendered', () => {
     const { container } = render(
       <SessionProvider>
-        <div data-testid="session-root">
-          <p>Session active</p>
-        </div>
+        <p>Session active</p>
       </SessionProvider>
     )
     
-    // Use screen.getByTestId to find the element by data-testid
+    // Use screen.getByTestId to find the session-root element
     const element = screen.getByTestId('session-root')
     // Verify the element is in the container
     expect(container.contains(element)).toBe(true)
