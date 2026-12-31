@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, ReactNode } from 'react'
+import { createContext, useContext, useState, useReducer, ReactNode } from 'react'
 
 // Session state types
 type DeliveryMode = 'manual' | 'automatic'
@@ -37,46 +37,7 @@ const SessionContextDefault: SessionState = {
 
 const SessionContext = createContext<SessionState>(SessionContextDefault)
 
-// Context provider
-export const SessionProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [state, setState] = useState<SessionState>(SessionContextDefault)
-
-  return <SessionContext.Provider value={state}>{children}</SessionContext.Provider>
-}
-
-// Hook to access session state
-export const useSession = (): SessionState => useContext(SessionContext)
-
-// Action creators
-export const setDeliveryMode = (mode: DeliveryMode) => ({
-  type: 'setDeliveryMode' as const,
-  payload: mode,
-})
-
-export const addComment = (comment: Omit<Comment, 'id' | 'status'>) => ({
-  type: 'addComment' as const,
-  payload: {
-    ...comment,
-    id: crypto.randomUUID(),
-    status: 'queued',
-  },
-})
-
-export const setCommentStatus = (commentId: string, status: Comment['status']) => ({
-  type: 'setCommentStatus' as const,
-  payload: { commentId, status },
-})
-
-export const clearPending = () => ({
-  type: 'clearPending' as const,
-})
-
-export const setAcceptCarriedPending = (carried: boolean) => ({
-  type: 'setAcceptCarriedPending' as const,
-  payload: carried,
-})
-
-// Reducer type
+// Reducer
 type SessionAction =
   | { type: 'setDeliveryMode'; payload: DeliveryMode }
   | { type: 'addComment'; payload: Omit<Comment, 'id' | 'status'> }
@@ -119,13 +80,45 @@ const sessionReducer = (state: SessionState, action: SessionAction): SessionStat
   }
 }
 
-// Provider with reducer
-export const SessionProviderWithReducer: React.FC<{ children: ReactNode }> = ({
-  children,
-}) => {
+// Context provider
+export const SessionProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [state, dispatch] = useReducer(sessionReducer, SessionContextDefault, () => SessionContextDefault)
 
-  return <SessionContext.Provider value={state}>{children}</SessionContext.Provider>
+  return (
+    <div data-testid="session-root">
+      <SessionContext.Provider value={state}>{children}</SessionContext.Provider>
+    </div>
+  )
 }
 
-export default SessionProvider
+// Hook to access session state
+export const useSession = (): SessionState => useContext(SessionContext)
+
+// Action creators
+export const setDeliveryMode = (mode: DeliveryMode) => ({
+  type: 'setDeliveryMode' as const,
+  payload: mode,
+})
+
+export const addComment = (comment: Omit<Comment, 'id' | 'status'>) => ({
+  type: 'addComment' as const,
+  payload: {
+    ...comment,
+    id: crypto.randomUUID(),
+    status: 'queued',
+  },
+})
+
+export const setCommentStatus = (commentId: string, status: Comment['status']) => ({
+  type: 'setCommentStatus' as const,
+  payload: { commentId, status },
+})
+
+export const clearPending = () => ({
+  type: 'clearPending' as const,
+})
+
+export const setAcceptCarriedPending = (carried: boolean) => ({
+  type: 'setAcceptCarriedPending' as const,
+  payload: carried,
+})

@@ -1,14 +1,19 @@
 # Checkpoint status
 
-Work complete; checkpoint ready for publication.
+Work in progress; not a release-readiness or successful QA claim.
 
-Version: 1.5.0
+Version: 1.7.0
+
+## Completed this round
+
+- Modified SessionProvider in src/SessionContext.tsx to render a root div with data-testid="session-root"
+- Updated src/__tests__/session.test.tsx to render SessionProvider directly and use screen.getByTestId('session-root') without needing a wrapper div
+- All 7 tests passing
 
 ## Outstanding findings
 
-All tests pass — 7/7 in src/__tests__/session.test.tsx.
-The `screen.getByTestId('session-root')` pattern is implemented and verified.
+No outstanding issues.
 
 ## Next round
 
-No pending work. PLAN.md and feature-plan.json reflect completed checkpoint.
+Resume PLAN.md, check the current code, fix failures and advance one feature.
